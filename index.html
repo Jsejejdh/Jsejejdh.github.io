@@ -11,26 +11,17 @@
 <style>
 /* Layout: one narrow column. A large name over a live voice waveform, then ruled rows for projects, experience and skills. */
 :root {
-  --bg: #f2f5f8;
-  --surface: #e8edf2;
-  --fg: #12171e;
-  --muted: #4d5966;
-  --line: #cfd7df;
-  --accent: #0a6c8c;
-  --accent-ink: #ffffff;
+  --bg: #0d1217;
+  --surface: #151c23;
+  --fg: #e8eef3;
+  --muted: #9aa8b5;
+  --line: #26313b;
+  --accent: #56c3df;
+  --accent-ink: #06222b;
+  color-scheme: dark;
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0d1217; --surface: #151c23; --fg: #e8eef3; --muted: #9aa8b5;
-    --line: #26313b; --accent: #56c3df; --accent-ink: #06222b; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0d1217; --surface: #151c23; --fg: #e8eef3; --muted: #9aa8b5;
-  --line: #26313b; --accent: #56c3df; --accent-ink: #06222b; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -116,6 +107,7 @@ h2 { font-family: var(--font-display); font-weight: 650; font-size: clamp(26px, 
 .skills li { padding: 2px 0; }
 
 /* certs */
+.cert-title { font-family: var(--font-mono); font-weight: 500; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 40px 0 0; }
 .certs { columns: 2 280px; column-gap: 40px; padding: 24px 0 0; margin: 0; list-style: none; }
 .certs li { break-inside: avoid; padding: 7px 0; border-bottom: 1px solid var(--line); }
 .certs li small { display: block; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); letter-spacing: .02em; }
@@ -151,7 +143,7 @@ footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--line);
     <div class="hero">
       <p class="eyebrow">B.Tech CSE, final year &middot; Class of 2027</p>
       <h1>Shreya Pandey</h1>
-      <p class="lede">I am a <strong>Python developer with experience in AI, computer vision and cloud.</strong> I build things that solve real problems: a voice system that takes classroom attendance, an alert app for personal safety, and a model that classifies rural roads. I am looking for AI/ML and software roles starting 2027.</p>
+      <p class="lede">I am a <strong>Python developer with experience in AI, speech, computer vision and cloud.</strong> I build things that solve real problems: SPARK, an AI placement-practice kit that won First Prize at Creative Carnival, a voice system that takes classroom attendance, an alert app for personal safety, and a model that classifies rural roads. I am looking for AI/ML and software roles starting 2027.</p>
       <canvas id="wave" aria-hidden="true"></canvas>
       <div class="cta">
         <a class="btn primary" href="#projects">See my projects</a>
@@ -163,7 +155,8 @@ footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--line);
 
     <section aria-label="At a glance">
       <div class="facts">
-        <div class="fact"><b>9.60</b><span>CGPA, Sarala Birla University</span></div>
+        <div class="fact"><b>1st</b><span>Prize, Creative Carnival tech exhibition</span></div>
+        <div class="fact"><b>9.60</b><span>CGPA, first in department, Sarala Birla University</span></div>
         <div class="fact"><b>260+</b><span>LeetCode problems solved</span></div>
         <div class="fact"><b>3</b><span>Internships: AI &amp; Cloud, Cybersecurity, Python</span></div>
         <div class="fact"><b>2&times;</b><span>College-level selection, Smart India Hackathon</span></div>
@@ -171,15 +164,28 @@ footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--line);
     </section>
 
     <section id="projects">
-      <div class="sec-head"><h2>Projects</h2><span>6 projects, 1 in progress</span></div>
+      <div class="sec-head"><h2>Projects</h2><span>7 projects, 1 prize-winning</span></div>
 
       <article class="row feature">
-        <div class="meta">Python &middot; Voice AI<br><span class="status">Actively developing</span></div>
+        <div class="meta">Python &middot; AI<br><span class="status">First Prize, Creative Carnival</span></div>
+        <div>
+          <h3><span class="vv">SPARK</span> &mdash; Smart Placement Assessment &amp; Recruitment Kit</h3>
+          <p>An AI-powered web app that helps students get placement-ready, with two modules. The <strong>AI Video Resume Coach</strong> lets you choose a target role, answer guided prompts and record or upload a video. It gives live coaching on posture, eye contact and lighting, transcribes your speech, analyses the content and produces a feedback report with strengths, areas to improve and a suggested structure.</p>
+          <p>The <strong>Group Discussion Simulator</strong> lets you practise with AI participants (Dominator, Analyst, Devil's Advocate, Consensus Builder) using voice input and output, and ends with a participation report. Videos are deleted after processing and transcripts are not stored.</p>
+          <p>Won First Prize at Creative Carnival, the tech exhibition at Sarala Birla University. Built as a team of four under the guidance of Dr. Biswajit Karan.</p>
+          <ul class="tags"><li>Python</li><li>Flask</li><li>Whisper</li><li>MediaPipe</li><li>JavaScript</li><li>LLM APIs</li></ul>
+          <a class="code-link" href="https://github.com/Jsejejdh/spark" target="_blank" rel="noopener">View code on GitHub &rarr;</a>
+        </div>
+      </article>
+
+      <article class="row feature">
+        <div class="meta">Python &middot; Voice AI<br><span class="status">Completed</span></div>
         <div>
           <h3><span class="vv">Vaani Verify</span> &mdash; Voice Attendance System</h3>
-          <p>A real-time attendance system for a classroom of 53 students. Each student records voice samples, the system builds a voice database from them, and a live microphone loop recognises who is speaking and marks them present in a CSV.</p>
-          <p>Next stage, requested by my faculty: compare the day's attendance with the class roster and email the students who were absent.</p>
-          <ul class="tags"><li>Python</li><li>Resemblyzer</li><li>Speaker embeddings</li><li>CSV</li><li>Live audio</li></ul>
+          <p>A real-time attendance system for a classroom of 53 students. Each student records voice samples, the system builds a database of ECAPA-TDNN voice embeddings from them, and a live microphone loop recognises who is speaking and marks them present in a CSV.</p>
+          <p>A roster check compares the day's attendance with the class list and emails the students who were absent.</p>
+          <ul class="tags"><li>Python</li><li>ECAPA-TDNN</li><li>Deep neural network</li><li>Speaker embeddings</li><li>CSV</li><li>Live audio</li></ul>
+          <a class="code-link" href="https://github.com/Jsejejdh/vaani_verify_voice_attendance_system" target="_blank" rel="noopener">View code on GitHub &rarr;</a>
         </div>
       </article>
 
@@ -236,7 +242,23 @@ footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--line);
     </section>
 
     <section id="experience">
-      <div class="sec-head"><h2>Experience &amp; achievements</h2><span>Internships, hackathons</span></div>
+      <div class="sec-head"><h2>Experience &amp; achievements</h2><span>Prizes, academics, internships, hackathons</span></div>
+
+      <article class="row">
+        <div class="meta">Sarala Birla University<br>Creative Carnival</div>
+        <div>
+          <h3>First Prize, Creative Carnival Tech Exhibition</h3>
+          <p>Won First Prize at the college tech exhibition for SPARK, the Smart Placement Assessment &amp; Recruitment Kit, built with a team of four.</p>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="meta">Sarala Birla University<br>B.Tech CSE</div>
+        <div>
+          <h3>First in Department, 2nd and 3rd Year</h3>
+          <p>Ranked first in the department in B.Tech Computer Science in both second year and third year, with a CGPA of 9.60.</p>
+        </div>
+      </article>
 
       <article class="row">
         <div class="meta">Edunet Foundation<br>4 weeks &middot; Virtual</div>
@@ -276,22 +298,39 @@ footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--line);
       <div class="skills">
         <div>
           <h3>Languages</h3>
-          <ul><li>Python</li><li>C++</li><li>Data structures &amp; algorithms</li></ul>
+          <ul><li>Python</li><li>C++</li><li>SQL</li></ul>
         </div>
         <div>
-          <h3>AI &amp; cloud</h3>
-          <ul><li>IBM Cloud and Watson</li><li>RAG</li><li>Speaker recognition (Resemblyzer)</li></ul>
+          <h3>Data science &amp; ML libraries</h3>
+          <ul><li>NumPy</li><li>Pandas</li><li>Scikit-learn</li><li>TensorFlow</li><li>PyTorch</li></ul>
         </div>
         <div>
-          <h3>Fundamentals</h3>
-          <ul><li>Object-oriented programming</li><li>File handling</li><li>Front-end basics</li></ul>
+          <h3>AI &amp; machine learning</h3>
+          <ul><li>Artificial intelligence</li><li>Machine learning</li><li>Computer vision</li><li>Speaker recognition (ECAPA-TDNN)</li><li>Speech-to-text (Whisper)</li><li>RAG</li></ul>
+        </div>
+        <div>
+          <h3>Libraries &amp; tools</h3>
+          <ul><li>OpenCV</li><li>MediaPipe</li><li>Resemblyzer</li><li>PyAutoGUI</li><li>Git and GitHub</li></ul>
+        </div>
+        <div>
+          <h3>Cloud &amp; APIs</h3>
+          <ul><li>IBM Cloud</li><li>IBM Watson</li><li>Working with web APIs</li><li>Real-time data handling</li></ul>
+        </div>
+        <div>
+          <h3>Web development</h3>
+          <ul><li>Flask</li><li>Django</li><li>FastAPI</li><li>Front-end development</li></ul>
+        </div>
+        <div>
+          <h3>Core CS fundamentals</h3>
+          <ul><li>Data structures &amp; algorithms</li><li>Object-oriented programming</li><li>DBMS</li><li>Operating systems</li><li>Computer networks</li><li>File handling</li></ul>
         </div>
         <div>
           <h3>Security &amp; networks</h3>
-          <ul><li>Cybersecurity essentials</li><li>Cisco Packet Tracer</li></ul>
+          <ul><li>Cybersecurity essentials</li><li>Networking (CCNA)</li><li>Cisco Packet Tracer</li></ul>
         </div>
       </div>
 
+      <h3 class="cert-title">Certifications from IBM, Cisco and IIT Guwahati</h3>
       <ul class="certs">
         <li>Cybersecurity Essentials<small>Cisco</small></li>
         <li>Introduction to Cybersecurity<small>Cisco</small></li>
@@ -299,6 +338,7 @@ footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--line);
         <li>Getting Started with Cisco Packet Tracer<small>Cisco</small></li>
         <li>IBM Cloud and RAG certificates<small>IBM, via Edunet Foundation</small></li>
         <li>Python (Basic)<small>HackerRank</small></li>
+        <li>Artificial Intelligence (NPTEL), Silver medal<small>IIT Guwahati</small></li>
       </ul>
     </section>
 
